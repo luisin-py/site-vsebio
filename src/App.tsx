@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { SearchModal } from './components/SearchModal';
-import { AuthPage } from './pages/AuthPage';
+import { SiteContentProvider } from './context/SiteContentContext';
+import { AdminPage } from './pages/AdminPage';
 import { CommitteePage } from './pages/CommitteePage';
 import { ContactPage } from './pages/ContactPage';
 import { GalleryPage } from './pages/GalleryPage';
@@ -11,7 +12,7 @@ import { ProceedingsPage } from './pages/ProceedingsPage';
 import { RegistrationPage } from './pages/RegistrationPage';
 import { SchedulePage } from './pages/SchedulePage';
 import { ScientificJourneyPage } from './pages/ScientificJourneyPage';
-import { AuthSession, PageId } from './types/sebio';
+import { PageId } from './types/sebio';
 
 const VALID_PAGES: PageId[] = [
   'home',
@@ -22,10 +23,10 @@ const VALID_PAGES: PageId[] = [
   'comissao',
   'galeria',
   'contato',
-  'acesso',
+  'admin',
 ];
 
-const SESSION_KEY = 'vsebio_auth_session';
+const ADMIN_SESSION_KEY = 'vsebio_admin_session';
 
 function getPageFromHash(): PageId {
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase() as PageId;
@@ -35,12 +36,11 @@ function getPageFromHash(): PageId {
 export const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<PageId>(getPageFromHash);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [session, setSession] = useState<AuthSession | null>(() => {
+  const [isAdmin, setIsAdmin] = useState<boolean>(() => {
     try {
-      const saved = localStorage.getItem(SESSION_KEY);
-      return saved ? (JSON.parse(saved) as AuthSession) : null;
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === 'anapriscila';
     } catch {
-      return null;
+      return false;
     }
   });
 
@@ -67,23 +67,21 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleLogin = (newSession: AuthSession) => {
-    setSession(newSession);
-    if (newSession.remember) {
-      try {
-        localStorage.setItem(SESSION_KEY, JSON.stringify(newSession));
-      } catch {
-        // ignore storage errors
-      }
+  const handleAdminLogin = (username: string) => {
+    setIsAdmin(true);
+    try {
+      sessionStorage.setItem(ADMIN_SESSION_KEY, username);
+    } catch {
+      // ignore
     }
   };
 
-  const handleLogout = () => {
-    setSession(null);
+  const handleAdminLogout = () => {
+    setIsAdmin(false);
     try {
-      localStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
     } catch {
-      // ignore storage errors
+      // ignore
     }
   };
 
@@ -103,8 +101,15 @@ export const App: React.FC = () => {
         return <GalleryPage />;
       case 'contato':
         return <ContactPage />;
-      case 'acesso':
-        return <AuthPage session={session} onLogin={handleLogin} onLogout={handleLogout} />;
+      case 'admin':
+        return (
+          <AdminPage
+            isAuthenticated={isAdmin}
+            onAdminLogin={handleAdminLogin}
+            onAdminLogout={handleAdminLogout}
+            onNavigate={handleNavigate}
+          />
+        );
       case 'home':
       default:
         return <HomePage onNavigate={handleNavigate} />;
@@ -112,24 +117,26 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="app-shell">
-      <Navbar
-        currentPage={currentPage}
-        onNavigate={handleNavigate}
-        onOpenSearch={() => setSearchOpen(true)}
-        session={session}
-      />
+    <SiteContentProvider>
+      <div className="app-shell">
+        <Navbar
+          currentPage={currentPage}
+          onNavigate={handleNavigate}
+          onOpenSearch={() => setSearchOpen(true)}
+          isAdmin={isAdmin}
+        />
 
-      <main className="main-content">{renderPage()}</main>
+        <main className="main-content">{renderPage()}</main>
 
-      <Footer onNavigate={handleNavigate} />
+        <Footer onNavigate={handleNavigate} />
 
-      <SearchModal
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onNavigate={handleNavigate}
-      />
-    </div>
+        <SearchModal
+          open={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          onNavigate={handleNavigate}
+        />
+      </div>
+    </SiteContentProvider>
   );
 };
 

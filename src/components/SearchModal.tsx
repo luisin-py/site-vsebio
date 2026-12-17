@@ -1,12 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
-import {
-  COMMITTEE_GROUPS,
-  PROCEEDINGS_VOLUMES,
-  REGISTRATION_TIERS,
-  SCHEDULE_ITEMS,
-  SUBMISSION_DOCUMENTS,
-} from '../data/sebioData';
+import { useSiteContent } from '../context/SiteContentContext';
 import { PageId } from '../types/sebio';
 
 interface SearchEntry {
@@ -24,6 +18,7 @@ interface SearchModalProps {
 }
 
 export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose, onNavigate }) => {
+  const { content } = useSiteContent();
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -65,16 +60,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose, onNavig
         page: 'contato',
         searchText: 'contato email duvidas formulario furg rio grande',
       },
-      {
-        title: 'Logon / Logoff — Área do Participante e Organização',
-        subtitle: 'Acesso com usuário e recuperação de senha',
-        sectionLabel: 'Acesso',
-        page: 'acesso',
-        searchText: 'logon logoff login senha usuario acesso restrito',
-      },
     ];
 
-    for (const s of SCHEDULE_ITEMS) {
+    for (const s of content.scheduleItems) {
       items.push({
         title: s.title,
         subtitle: `${s.dayLabel} · ${s.time} · ${s.location}`,
@@ -84,7 +72,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose, onNavig
       });
     }
 
-    for (const doc of SUBMISSION_DOCUMENTS) {
+    for (const doc of content.submissionDocuments) {
       items.push({
         title: doc.title,
         subtitle: doc.description,
@@ -94,7 +82,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose, onNavig
       });
     }
 
-    for (const p of PROCEEDINGS_VOLUMES) {
+    for (const p of content.proceedingsVolumes) {
       items.push({
         title: p.title,
         subtitle: `${p.edition} · ${p.isbn ?? p.year}`,
@@ -104,7 +92,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose, onNavig
       });
     }
 
-    for (const tier of REGISTRATION_TIERS) {
+    for (const tier of content.registrationTiers) {
       items.push({
         title: `Categoria: ${tier.category} (${tier.lot1Price} / ${tier.lot2Price})`,
         subtitle: tier.audience,
@@ -114,10 +102,10 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose, onNavig
       });
     }
 
-    for (const grp of COMMITTEE_GROUPS) {
+    for (const grp of content.committeeGroups) {
       items.push({
         title: `${grp.label} (${grp.members.length} integrantes)`,
-        subtitle: grp.members.slice(0, 4).join(', ') + '...',
+        subtitle: grp.members.slice(0, 4).join(', ') + (grp.members.length > 4 ? '...' : ''),
         sectionLabel: 'Comissão',
         page: 'comissao',
         searchText: `${grp.label} ${grp.members.join(' ')} comissao organizadora comite cientifico`.toLowerCase(),
@@ -125,7 +113,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ open, onClose, onNavig
     }
 
     return items;
-  }, []);
+  }, [content]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();

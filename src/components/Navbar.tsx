@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { LogIn, Menu, Search, UserCheck, X } from 'lucide-react';
-import { AuthSession, PageId } from '../types/sebio';
-import { EVENT_INFO } from '../data/sebioData';
+import { Menu, Search, ShieldCheck, X } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
+import { PageId } from '../types/sebio';
 
 interface NavbarProps {
   currentPage: PageId;
   onNavigate: (page: PageId) => void;
   onOpenSearch: () => void;
-  session: AuthSession | null;
+  isAdmin: boolean;
 }
 
 const NAV_ITEMS: { id: PageId; label: string }[] = [
@@ -25,9 +25,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   currentPage,
   onNavigate,
   onOpenSearch,
-  session,
+  isAdmin,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { content } = useSiteContent();
 
   const handleSelect = (page: PageId) => {
     onNavigate(page);
@@ -39,8 +40,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     <>
       <div className="announcement-bar">
         <div className="container announcement-bar-inner">
-          <span className="announcement-pill">V SEBio · FURG</span>
-          <span>{EVENT_INFO.announcement}</span>
+          <span className="announcement-pill">{content.eventInfo.shortName} · FURG</span>
+          <span>{content.eventInfo.announcement}</span>
         </div>
       </div>
 
@@ -84,14 +85,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="kbd">Ctrl K</span>
             </button>
 
-            <button
-              type="button"
-              className="auth-nav-btn"
-              onClick={() => handleSelect('acesso')}
-            >
-              {session ? <UserCheck size={15} /> : <LogIn size={15} />}
-              <span>{session ? session.username : 'Logon / Logoff'}</span>
-            </button>
+            {isAdmin && (
+              <button
+                type="button"
+                className="auth-nav-btn"
+                onClick={() => handleSelect('admin')}
+                title="Voltar ao Painel Administrativo"
+              >
+                <ShieldCheck size={15} />
+                <span>Admin</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -116,14 +120,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               {item.label}
             </button>
           ))}
-          <button
-            type="button"
-            className={`nav-item ${currentPage === 'acesso' ? 'active' : ''}`}
-            style={{ textAlign: 'left' }}
-            onClick={() => handleSelect('acesso')}
-          >
-            {session ? `Área do Usuário (${session.username})` : 'Logon / Logoff'}
-          </button>
+          {isAdmin && (
+            <button
+              type="button"
+              className={`nav-item ${currentPage === 'admin' ? 'active' : ''}`}
+              style={{ textAlign: 'left' }}
+              onClick={() => handleSelect('admin')}
+            >
+              Painel Administrativo
+            </button>
+          )}
         </div>
       </header>
     </>

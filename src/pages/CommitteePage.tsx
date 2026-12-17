@@ -1,20 +1,22 @@
 import React, { useMemo, useState } from 'react';
 import { Search, Users } from 'lucide-react';
-import { COMMITTEE_GROUPS } from '../data/sebioData';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export const CommitteePage: React.FC = () => {
+  const { content } = useSiteContent();
+  const committeeGroups = content.committeeGroups;
   const [activeGroup, setActiveGroup] = useState<string>('todos');
   const [search, setSearch] = useState('');
 
   const filteredGroups = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return COMMITTEE_GROUPS.filter((g) => activeGroup === 'todos' || g.id === activeGroup)
+    return committeeGroups.filter((g) => activeGroup === 'todos' || g.id === activeGroup)
       .map((g) => ({
         ...g,
         members: q ? g.members.filter((m) => m.toLowerCase().includes(q)) : g.members,
       }))
       .filter((g) => g.members.length > 0);
-  }, [activeGroup, search]);
+  }, [committeeGroups, activeGroup, search]);
 
   return (
     <>
@@ -40,7 +42,7 @@ export const CommitteePage: React.FC = () => {
               >
                 Todos os Grupos
               </button>
-              {COMMITTEE_GROUPS.map((g) => (
+              {committeeGroups.map((g) => (
                 <button
                   key={g.id}
                   type="button"

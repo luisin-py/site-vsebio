@@ -7,7 +7,7 @@ export type PageId =
   | 'comissao'
   | 'galeria'
   | 'contato'
-  | 'acesso';
+  | 'admin';
 
 export type ActivityType =
   | 'abertura'
@@ -16,6 +16,25 @@ export type ActivityType =
   | 'minicurso'
   | 'posteres'
   | 'intervalo';
+
+export interface EventInfo {
+  shortName: string;
+  fullName: string;
+  institution: string;
+  location: string;
+  datesLabel: string;
+  announcement: string;
+  heroLead: string;
+  aboutParagraph1: string;
+  aboutParagraph2: string;
+  sinscUrl: string;
+  furgUrl: string;
+  sebioLegacyUrl: string;
+  facebookUrl: string;
+  instagramUrl?: string;
+  contactEmail: string;
+  courseFoundingYear: number;
+}
 
 export interface ScheduleActivity {
   id: string;
@@ -79,10 +98,13 @@ export interface EditionMilestone {
   current?: boolean;
 }
 
-export interface AuthSession {
-  username: string;
-  name: string;
-  role: 'Participante' | 'Comissão Organizadora';
-  remember: boolean;
-  loggedAt: string;
+export interface SiteContent {
+  eventInfo: EventInfo;
+  editionsTimeline: EditionMilestone[];
+  scheduleItems: ScheduleActivity[];
+  registrationTiers: RegistrationTier[];
+  submissionDocuments: SubmissionDocument[];
+  proceedingsVolumes: ProceedingsVolume[];
+  committeeGroups: CommitteeGroup[];
+  galleryPhotos: GalleryPhoto[];
 }

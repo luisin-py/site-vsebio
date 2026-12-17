@@ -1,8 +1,10 @@
 import React from 'react';
 import { CheckCircle2, CreditCard, ExternalLink, Info, Ticket } from 'lucide-react';
-import { EVENT_INFO, REGISTRATION_TIERS } from '../data/sebioData';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export const RegistrationPage: React.FC = () => {
+  const { content } = useSiteContent();
+  const { eventInfo, registrationTiers } = content;
   return (
     <>
       <section className="page-hero">
@@ -19,7 +21,7 @@ export const RegistrationPage: React.FC = () => {
       <section className="section">
         <div className="container">
           <div className="grid-2" style={{ marginBottom: '36px' }}>
-            {REGISTRATION_TIERS.map((tier) => (
+            {registrationTiers.map((tier) => (
               <article key={tier.category} className={`pricing-card ${tier.featured ? 'featured' : ''}`}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                   <h2 style={{ margin: 0, fontSize: '1.35rem' }}>{tier.category}</h2>
@@ -63,7 +65,7 @@ export const RegistrationPage: React.FC = () => {
                 </ul>
 
                 <a
-                  href={EVENT_INFO.sinscUrl}
+                  href={eventInfo.sinscUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`btn ${tier.featured ? 'btn-primary' : 'btn-teal'}`}
@@ -90,7 +92,7 @@ export const RegistrationPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody>
-                {REGISTRATION_TIERS.map((tier) => (
+                {registrationTiers.map((tier) => (
                   <tr key={tier.category}>
                     <td><strong>{tier.category}</strong></td>
                     <td>{tier.lot1Price}</td>
@@ -110,8 +112,8 @@ export const RegistrationPage: React.FC = () => {
                 <p style={{ margin: '4px 0 0' }}>
                   O pagamento é realizado através de <strong>Guia de Recolhimento da União (GRU)</strong>, gerada
                   automaticamente durante o processo de inscrição no sistema{' '}
-                  <a href={EVENT_INFO.sinscUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', fontWeight: 700 }}>
-                    sinsc.furg.br
+                  <a href={eventInfo.sinscUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline', fontWeight: 700 }}>
+                    {eventInfo.sinscUrl.replace(/^https?:\/\//, '')}
                   </a>.
                 </p>
               </div>

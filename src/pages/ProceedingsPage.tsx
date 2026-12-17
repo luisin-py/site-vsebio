@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { BookOpen, Check, Copy, Download, Search } from 'lucide-react';
-import { PROCEEDINGS_VOLUMES } from '../data/sebioData';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export const ProceedingsPage: React.FC = () => {
+  const { content } = useSiteContent();
   const [search, setSearch] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const filtered = PROCEEDINGS_VOLUMES.filter((v) => {
+  const filtered = content.proceedingsVolumes.filter((v) => {
     const q = search.trim().toLowerCase();
     if (!q) return true;
     return `${v.edition} ${v.title} ${v.isbn ?? ''} ${v.summary}`.toLowerCase().includes(q);

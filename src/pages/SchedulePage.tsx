@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Calendar, Clock, Info, MapPin, Printer, User } from 'lucide-react';
-import { SCHEDULE_ITEMS } from '../data/sebioData';
+import { useSiteContent } from '../context/SiteContentContext';
 import { ActivityType } from '../types/sebio';
 
 const TYPE_LABELS: Record<ActivityType | 'todos', string> = {
@@ -14,24 +14,26 @@ const TYPE_LABELS: Record<ActivityType | 'todos', string> = {
 };
 
 export const SchedulePage: React.FC = () => {
+  const { content } = useSiteContent();
+  const scheduleItems = content.scheduleItems;
   const [selectedDay, setSelectedDay] = useState<number>(0); // 0 = todos
   const [selectedType, setSelectedType] = useState<ActivityType | 'todos'>('todos');
 
   const days = useMemo(() => {
     const map = new Map<number, string>();
-    for (const item of SCHEDULE_ITEMS) {
+    for (const item of scheduleItems) {
       if (!map.has(item.day)) map.set(item.day, item.dayLabel);
     }
     return Array.from(map.entries());
-  }, []);
+  }, [scheduleItems]);
 
   const filtered = useMemo(() => {
-    return SCHEDULE_ITEMS.filter((item) => {
+    return scheduleItems.filter((item) => {
       const matchDay = selectedDay === 0 || item.day === selectedDay;
       const matchType = selectedType === 'todos' || item.type === selectedType;
       return matchDay && matchType;
     });
-  }, [selectedDay, selectedType]);
+  }, [scheduleItems, selectedDay, selectedType]);
 
   return (
     <>

@@ -1,8 +1,10 @@
 import React from 'react';
 import { Award, CheckCircle2, Download, ExternalLink, FileCheck2, FileText, GraduationCap } from 'lucide-react';
-import { EVENT_INFO, SUBMISSION_DOCUMENTS } from '../data/sebioData';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export const ScientificJourneyPage: React.FC = () => {
+  const { content } = useSiteContent();
+  const { eventInfo, submissionDocuments } = content;
   return (
     <>
       <section className="page-hero">
@@ -78,7 +80,7 @@ export const ScientificJourneyPage: React.FC = () => {
               </li>
             </ul>
             <a
-              href={EVENT_INFO.sinscUrl}
+              href={eventInfo.sinscUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
@@ -93,7 +95,7 @@ export const ScientificJourneyPage: React.FC = () => {
           </div>
 
           <div className="grid-3">
-            {SUBMISSION_DOCUMENTS.map((doc) => (
+            {submissionDocuments.map((doc) => (
               <article key={doc.title} className="card" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <FileText size={22} color={doc.category === 'template' ? 'var(--plum)' : 'var(--teal)'} />

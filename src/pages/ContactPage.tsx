@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { CheckCircle2, ExternalLink, Mail, MapPin, Send } from 'lucide-react';
-import { EVENT_INFO } from '../data/sebioData';
+import { useSiteContent } from '../context/SiteContentContext';
 
 interface ContactFormState {
   name: string;
@@ -10,6 +10,8 @@ interface ContactFormState {
 }
 
 export const ContactPage: React.FC = () => {
+  const { content } = useSiteContent();
+  const { eventInfo } = content;
   const [form, setForm] = useState<ContactFormState>({
     name: '',
     email: '',
@@ -33,7 +35,7 @@ export const ContactPage: React.FC = () => {
     setSubmitted(true);
   };
 
-  const mailtoHref = `mailto:${EVENT_INFO.contactEmail}?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:${eventInfo.contactEmail}?subject=${encodeURIComponent(
     `[V SEBio] ${form.subject || 'Contato pelo Site'}`
   )}&body=${encodeURIComponent(
     `Nome: ${form.name}\nE-mail: ${form.email}\n\nMensagem:\n${form.message}`
@@ -71,7 +73,7 @@ export const ContactPage: React.FC = () => {
                 </p>
                 <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '6px' }}>
                   <a href={mailtoHref} className="btn btn-primary">
-                    <Send size={15} /> Abrir no E-mail ({EVENT_INFO.contactEmail})
+                    <Send size={15} /> Abrir no E-mail ({eventInfo.contactEmail})
                   </a>
                   <button
                     type="button"
@@ -166,8 +168,8 @@ export const ContactPage: React.FC = () => {
                 </div>
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
                   <Mail size={18} color="var(--plum)" />
-                  <a href={`mailto:${EVENT_INFO.contactEmail}`} style={{ fontWeight: 600, color: 'var(--petrol)' }}>
-                    {EVENT_INFO.contactEmail}
+                  <a href={`mailto:${eventInfo.contactEmail}`} style={{ fontWeight: 600, color: 'var(--petrol)' }}>
+                    {eventInfo.contactEmail}
                   </a>
                 </div>
               </div>
@@ -176,15 +178,20 @@ export const ContactPage: React.FC = () => {
             <div className="card" style={{ background: 'var(--surface-muted)' }}>
               <h3 style={{ margin: '0 0 10px', fontSize: '1.05rem' }}>Canais Oficiais</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <a href={EVENT_INFO.sinscUrl} target="_blank" rel="noopener noreferrer" className="btn btn-teal">
+                <a href={eventInfo.sinscUrl} target="_blank" rel="noopener noreferrer" className="btn btn-teal">
                   Sistema de Inscrições (SINSC FURG) <ExternalLink size={14} />
                 </a>
-                <a href={EVENT_INFO.furgUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                <a href={eventInfo.furgUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
                   Portal Oficial da FURG <ExternalLink size={14} />
                 </a>
-                <a href={EVENT_INFO.facebookUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                <a href={eventInfo.facebookUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
                   Página SEBio no Facebook <ExternalLink size={14} />
                 </a>
+                {eventInfo.instagramUrl && (
+                  <a href={eventInfo.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                    Instagram Oficial <ExternalLink size={14} />
+                  </a>
+                )}
               </div>
             </div>
           </div>

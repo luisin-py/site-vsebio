@@ -1,18 +1,20 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Download, Images, X } from 'lucide-react';
-import { GALLERY_PHOTOS } from '../data/sebioData';
+import { useSiteContent } from '../context/SiteContentContext';
 import { GalleryPhoto } from '../types/sebio';
 
 type EditionFilter = 'Todas' | GalleryPhoto['edition'];
 
 export const GalleryPage: React.FC = () => {
+  const { content } = useSiteContent();
+  const galleryPhotos = content.galleryPhotos;
   const [edition, setEdition] = useState<EditionFilter>('Todas');
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   const filtered = useMemo(() => {
-    if (edition === 'Todas') return GALLERY_PHOTOS;
-    return GALLERY_PHOTOS.filter((p) => p.edition === edition);
-  }, [edition]);
+    if (edition === 'Todas') return galleryPhotos;
+    return galleryPhotos.filter((p) => p.edition === edition);
+  }, [galleryPhotos, edition]);
 
   const currentPhoto = selectedIndex !== null ? filtered[selectedIndex] : null;
 

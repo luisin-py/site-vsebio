@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowUp, ExternalLink } from 'lucide-react';
-import { EVENT_INFO, ORGANIZERS_AND_SUPPORT } from '../data/sebioData';
+import { ArrowUp, ExternalLink, Lock } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
+import { ORGANIZERS_AND_SUPPORT } from '../data/sebioData';
 import { PageId } from '../types/sebio';
 
 interface FooterProps {
@@ -8,6 +9,9 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const { content } = useSiteContent();
+  const { eventInfo } = content;
+
   const go = (page: PageId) => {
     onNavigate(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -22,10 +26,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <img src="./images/logo-vsebio.png" alt="V SEBio FURG" />
             </div>
             <p style={{ margin: '0 0 10px', fontSize: '0.88rem' }}>
-              {EVENT_INFO.fullName} — {EVENT_INFO.institution}.
+              {eventInfo.fullName} — {eventInfo.institution}.
             </p>
             <p style={{ margin: 0, fontSize: '0.82rem', color: 'rgba(255,255,255,0.65)' }}>
-              {EVENT_INFO.location}
+              {eventInfo.location}
             </p>
           </div>
 
@@ -46,11 +50,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <li><button type="button" onClick={() => go('comissao')}>Comissão Organizadora</button></li>
               <li><button type="button" onClick={() => go('galeria')}>Galeria de Fotos</button></li>
               <li><button type="button" onClick={() => go('contato')}>Contato</button></li>
-              <li><button type="button" onClick={() => go('acesso')}>Logon / Logoff</button></li>
               <li>
-                <a href={EVENT_INFO.sinscUrl} target="_blank" rel="noopener noreferrer">
+                <a href={eventInfo.sinscUrl} target="_blank" rel="noopener noreferrer">
                   Plataforma SINSC FURG <ExternalLink size={12} style={{ verticalAlign: 'middle' }} />
                 </a>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => go('admin')}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', opacity: 0.72 }}
+                >
+                  <Lock size={12} /> Área Administrativa
+                </button>
               </li>
             </ul>
           </div>
@@ -64,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </div>
               ))}
               <a
-                href={EVENT_INFO.furgUrl}
+                href={eventInfo.furgUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -89,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} {EVENT_INFO.fullName} (V SEBio · FURG)</span>
+          <span>© {new Date().getFullYear()} {eventInfo.fullName} ({eventInfo.shortName} · FURG)</span>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

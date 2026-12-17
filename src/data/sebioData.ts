@@ -1,14 +1,16 @@
 import {
   CommitteeGroup,
   EditionMilestone,
+  EventInfo,
   GalleryPhoto,
   ProceedingsVolume,
   RegistrationTier,
   ScheduleActivity,
+  SiteContent,
   SubmissionDocument,
 } from '../types/sebio';
 
-export const EVENT_INFO = {
+export const EVENT_INFO: EventInfo = {
   shortName: 'V SEBio',
   fullName: 'V Simpósio de Engenharia Bioquímica e Bioprocessos',
   institution: 'Universidade Federal do Rio Grande — FURG',
@@ -16,10 +18,17 @@ export const EVENT_INFO = {
   datesLabel: 'Edição V SEBio · Datas oficiais em breve',
   announcement:
     'V SEBio — Prepare seu resumo expandido ou trabalho completo! Acompanhe as atualizações do edital e inscrições pela plataforma SINSC FURG.',
+  heroLead:
+    'Conectando estudantes, pesquisadores e profissionais da bioindústria em torno dos avanços em Engenharia Bioquímica, Bioprocessos e Biotecnologia — com palestras, mesas-redondas, minicursos e Jornada Científica com publicação em Anais.',
+  aboutParagraph1:
+    'O curso de Engenharia Bioquímica da Universidade Federal do Rio Grande (FURG) entrou em funcionamento em março de 2010, formando engenheiros que atuam em programas de pós-graduação de excelência pelo país e em indústrias de base biotecnológica, química e de alimentos.',
+  aboutParagraph2:
+    'Consolidado desde 2012, o Simpósio de Engenharia Bioquímica e Bioprocessos (SEBio) promove a integração e troca de experiências entre profissionais do setor industrial, docentes e estudantes de Engenharia Bioquímica, Engenharia Química, Engenharia de Alimentos, Química e áreas correlatas de todo o Brasil.',
   sinscUrl: 'https://sinsc.furg.br',
   furgUrl: 'https://www.furg.br',
   sebioLegacyUrl: 'https://sebio.furg.br',
   facebookUrl: 'https://www.facebook.com/IV-SEBio-285650048444378/',
+  instagramUrl: '',
   contactEmail: 'sebio@furg.br',
   courseFoundingYear: 2010,
 };
@@ -441,3 +450,14 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     year: 2012,
   },
 ];
+
+export const DEFAULT_SITE_CONTENT: SiteContent = {
+  eventInfo: EVENT_INFO,
+  editionsTimeline: EDITIONS_TIMELINE,
+  scheduleItems: SCHEDULE_ITEMS,
+  registrationTiers: REGISTRATION_TIERS,
+  submissionDocuments: SUBMISSION_DOCUMENTS,
+  proceedingsVolumes: PROCEEDINGS_VOLUMES,
+  committeeGroups: COMMITTEE_GROUPS,
+  galleryPhotos: GALLERY_PHOTOS,
+};

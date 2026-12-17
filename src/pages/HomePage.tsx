@@ -10,7 +10,8 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
-import { EDITIONS_TIMELINE, EVENT_INFO, ORGANIZERS_AND_SUPPORT } from '../data/sebioData';
+import { useSiteContent } from '../context/SiteContentContext';
+import { ORGANIZERS_AND_SUPPORT } from '../data/sebioData';
 import { PageId } from '../types/sebio';
 
 interface HomePageProps {
@@ -18,6 +19,9 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
+  const { content } = useSiteContent();
+  const { eventInfo, editionsTimeline } = content;
+
   const go = (page: PageId) => {
     onNavigate(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -31,16 +35,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div>
             <div className="hero-badge">
               <FlaskConical size={15} />
-              <span>Universidade Federal do Rio Grande · FURG</span>
+              <span>{eventInfo.institution}</span>
             </div>
             <h1>
-              <span className="plum-accent">V SEBio</span> — Simpósio de Engenharia Bioquímica e Bioprocessos
+              <span className="plum-accent">{eventInfo.shortName}</span> — {eventInfo.fullName.replace(/^V\s+/, '')}
             </h1>
-            <p className="hero-lead">
-              Conectando estudantes, pesquisadores e profissionais da bioindústria em torno dos avanços em
-              <strong> Engenharia Bioquímica, Bioprocessos e Biotecnologia</strong> — com palestras,
-              mesas-redondas, minicursos e Jornada Científica com publicação em Anais.
-            </p>
+            <p className="hero-lead">{eventInfo.heroLead}</p>
 
             <div className="hero-cta-row">
               <button type="button" className="btn btn-primary" onClick={() => go('inscricoes')}>
@@ -79,11 +79,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div className="hero-meta-grid">
               <div className="hero-meta-box">
                 <span><MapPin size={13} /> Local</span>
-                <strong>{EVENT_INFO.location}</strong>
+                <strong>{eventInfo.location}</strong>
               </div>
               <div className="hero-meta-box">
                 <span><Calendar size={13} /> Realização</span>
-                <strong>{EVENT_INFO.datesLabel}</strong>
+                <strong>{eventInfo.datesLabel}</strong>
               </div>
               <div className="hero-meta-box">
                 <span><Users size={13} /> Organização</span>
@@ -167,15 +167,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 Trajetória da Engenharia Bioquímica na FURG
               </h2>
               <p style={{ color: 'var(--text-muted)', marginTop: 0 }}>
-                O curso de Engenharia Bioquímica da Universidade Federal do Rio Grande (FURG) entrou em
-                funcionamento em março de 2010, formando engenheiros que atuam em programas de pós-graduação
-                de excelência pelo país e em indústrias de base biotecnológica, química e de alimentos.
+                {eventInfo.aboutParagraph1}
               </p>
               <p style={{ color: 'var(--text-muted)', marginBottom: 0 }}>
-                Consolidado desde 2012, o <strong>Simpósio de Engenharia Bioquímica e Bioprocessos (SEBio)</strong>
-                promove a integração e troca de experiências entre profissionais do setor industrial, docentes e
-                estudantes de Engenharia Bioquímica, Engenharia Química, Engenharia de Alimentos, Química e
-                áreas correlatas de todo o Brasil.
+                {eventInfo.aboutParagraph2}
               </p>
             </div>
 
@@ -247,7 +242,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           <div className="editions-grid">
-            {EDITIONS_TIMELINE.map((ed) => (
+            {editionsTimeline.map((ed) => (
               <article key={ed.edition} className={`edition-card ${ed.current ? 'current' : ''}`}>
                 <span className="edition-year">{ed.year}</span>
                 <h4>{ed.edition}</h4>

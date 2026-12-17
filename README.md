@@ -11,12 +11,12 @@ Site moderno em **TypeScript + React + Vite** para o **V Simpósio de Engenharia
 - **Comissão Organizadora (`#comissao`):** Filtro por grupo (*Professores, Comitê Científico, Doutorandos/Pós-Doutorandos, Estudantes*) e busca por nome.
 - **Galeria de Fotos (`#galeria`):** Galeria com filtro por edição e visualizador **Lightbox** em tela cheia (com navegação por teclado e botão de download).
 - **Contato (`#contato`):** Formulário validado em TypeScript (*Nome, E-mail, Assunto, Mensagem*) + dados institucionais FURG.
-- **Logon / Logoff (`#acesso`):** Portal de acesso com login, *Lembrar-me*, recuperação de senha/usuário e painel autenticado.
+- **Área Administrativa (`#admin`):** Painel protegido por login para editar textos, datas, valores, programação, comissão, anais, galeria e links oficiais diretamente pelo navegador, com exportação/publicação em `public/content.json`.
 - **Pesquisa Global (`Ctrl+K`):** Busca instantânea em todo o conteúdo do site.
 
 ## Como Editar os Dados do V SEBio
-Todas as informações (datas, valores, programação, comissão, anais, galeria e links) estão centralizadas em:
-- `src/data/sebioData.ts`
+- **Pelo navegador:** acesse `#admin` (link *Área Administrativa* no rodapé), faça login, edite textos/links e clique em **Salvar Alterações** (ou **Publicar Online** na aba de publicação).
+- **Via código:** o conteúdo padrão fica em `src/data/sebioData.ts` e o conteúdo publicado em `public/content.json`.
 
 ## Como Rodar Localmente
 ```powershell
